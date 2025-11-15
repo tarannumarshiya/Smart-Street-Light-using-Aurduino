@@ -1,0 +1,32 @@
+// Smart Street Light System using Arduino + LDR + LED
+// Adjusts brightness using PWM based on ambient light levels
+
+int ldrPin = A0;      // LDR connected to analog pin A0
+int ledPin = 9;       // LED / Street light on PWM pin 9
+int ldrValue = 0;     // Variable to store LDR reading
+int brightness = 0;   // LED brightness based on light level
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+
+  ldrValue = analogRead(ldrPin);  // Read LDR value (0–1023)
+
+  // Convert LDR reading into LED brightness (inverse relationship)
+  // More darkness → higher brightness
+  brightness = map(ldrValue, 1023, 0, 0, 255);
+
+  // Set LED brightness
+  analogWrite(ledPin, brightness);
+
+  // Print values for debugging
+  Serial.print("LDR Value: ");
+  Serial.print(ldrValue);
+  Serial.print(" | LED Brightness: ");
+  Serial.println(brightness);
+
+  delay(100);   // Small delay for stability
+}
